@@ -22,7 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Появление блоков при прокрутке
+
+    // Анимация появления карточек при прокрутке
     const animatedElements = document.querySelectorAll(
         ".service-card, .advantage, .contact-item"
     );
@@ -51,13 +52,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Год в подвале
-    const footerText = document.querySelector(".footer p");
 
-    if (footerText) {
-        footerText.textContent =
-            "© " + new Date().getFullYear() +
-            " ООО «ГЛОБЛСТРОЙИНВЕСТ»";
+    // Автоматическое обновление года в подвале
+    const yearElement = document.getElementById("current-year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
     }
 
 });
