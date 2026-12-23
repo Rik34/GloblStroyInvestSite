@@ -27,23 +27,37 @@ public class SiteGenerator {
         System.out.println("==================================");
 
         try {
+
             Files.createDirectories(outputDirectory);
 
-            // Копируем HTML-шаблоны
+            // 1. Копируем HTML-шаблоны
             copyDirectory(
                     resourcesDirectory.resolve("templates"),
                     outputDirectory
             );
 
-            // Копируем CSS, JavaScript и изображения
+            // 2. Копируем CSS, JavaScript и исходные изображения
             copyDirectory(
                     resourcesDirectory.resolve("static"),
                     outputDirectory.resolve("static")
             );
 
+            // 3. Оптимизируем изображения только в папке публикации
+            Path outputImages =
+                    outputDirectory.resolve("static/images");
+
+            ImageOptimizer imageOptimizer =
+                    new ImageOptimizer();
+
+            imageOptimizer.optimizeDirectory(outputImages);
+
             System.out.println();
-            System.out.println("Сайт успешно создан!");
-            System.out.println("Папка результата: " + outputDirectory);
+            System.out.println("==================================");
+            System.out.println(" САЙТ УСПЕШНО СОЗДАН");
+            System.out.println("==================================");
+            System.out.println(
+                    "Папка результата: " + outputDirectory
+            );
 
         } catch (IOException exception) {
 
@@ -53,8 +67,10 @@ public class SiteGenerator {
         }
     }
 
-    private void copyDirectory(Path source, Path destination)
-            throws IOException {
+    private void copyDirectory(
+            Path source,
+            Path destination
+    ) throws IOException {
 
         if (!Files.exists(source)) {
             throw new IOException(
