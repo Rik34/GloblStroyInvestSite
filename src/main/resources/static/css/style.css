@@ -665,11 +665,41 @@ button {
 
 .advantages {
     position: relative;
-    background:
-            radial-gradient(circle at 85% 15%, rgba(75,131,223,.12), transparent 28%),
-            var(--dark);
+    isolation: isolate;
+    background-color: var(--dark);
+    background-image:
+            linear-gradient(
+                    90deg,
+                    rgba(18, 19, 43, .94) 0%,
+                    rgba(18, 19, 43, .88) 50%,
+                    rgba(18, 19, 43, .94) 100%
+            ),
+            linear-gradient(
+                    0deg,
+                    rgba(18, 19, 43, .78),
+                    rgba(18, 19, 43, .58)
+            ),
+            url('../images/construction.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: white;
     overflow: hidden;
+}
+
+.advantages::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+            radial-gradient(
+                    circle at 85% 15%,
+                    rgba(75, 131, 223, .18),
+                    transparent 35%
+            );
+    pointer-events: none;
 }
 
 .section-label-light {
@@ -707,7 +737,7 @@ button {
 }
 
 .advantage {
-    border-top: 1px solid rgba(255,255,255,.2);
+    border-top: 1px solid rgba(255,255,255,.25);
     padding: 27px 0 10px;
 }
 
@@ -728,7 +758,7 @@ button {
     justify-content: center;
     color: #a9caff;
     font-size: 24px;
-    background: rgba(131,180,255,.07);
+    background: rgba(131,180,255,.09);
 }
 
 .advantage h3 {
@@ -738,7 +768,7 @@ button {
 
 .advantage p {
     max-width: 340px;
-    color: #b6b8c9;
+    color: #c5c7d5;
     font-size: 13px;
     line-height: 1.85;
 }
@@ -748,7 +778,7 @@ button {
     justify-content: space-between;
     margin-top: 75px;
     padding-top: 23px;
-    border-top: 1px solid rgba(255,255,255,.16);
+    border-top: 1px solid rgba(255,255,255,.2);
     color: #c7cada;
     font-size: 10px;
     letter-spacing: 1.8px;
@@ -1364,6 +1394,11 @@ button {
 
     .service-content p {
         font-size: 12px;
+    }
+
+    .advantages {
+        background-attachment: scroll;
+        background-position: center, center, center;
     }
 
     .advantages-heading {
