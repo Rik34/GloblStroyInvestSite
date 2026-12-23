@@ -4,15 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#17172d">
+    <meta name="theme-color" content="#111827">
 
     <title>ГЛОБЛ СТРОЙ ИНВЕСТ — строительство и инженерия</title>
 
     <meta name="description"
-          content="ГЛОБЛ СТРОЙ ИНВЕСТ — строительство, ремонт, реконструкция и инженерно-технические работы в Санкт-Петербурге и Волгограде.">
+          content="ООО «ГЛОБЛСТРОЙИНВЕСТ» — строительство, ремонт, реконструкция и инженерно-технические работы в Санкт-Петербурге и Волгограде.">
 
     <meta name="keywords"
           content="ГЛОБЛ СТРОЙ ИНВЕСТ, строительство, ремонт, реконструкция, Санкт-Петербург, Волгоград">
+
+    <meta property="og:title" content="ГЛОБЛ СТРОЙ ИНВЕСТ">
+    <meta property="og:description"
+          content="Строительные, ремонтные и инженерные решения для коммерческих и промышленных объектов.">
+    <meta property="og:type" content="website">
 
     <link rel="icon" type="image/jpeg" href="static/images/logo.jpg">
     <link rel="stylesheet" href="static/css/style.css">
@@ -20,12 +25,12 @@
 
 <body>
 
-<header class="header">
+<header class="header" id="site-header">
     <div class="container header-inner">
 
-        <a href="#home" class="brand" aria-label="ГЛОБЛ СТРОЙ ИНВЕСТ">
+        <a href="#home" class="brand" aria-label="ГЛОБЛ СТРОЙ ИНВЕСТ — главная">
             <img src="static/images/logo.jpg"
-                 alt="Эмблема ГЛОБЛ СТРОЙ ИНВЕСТ"
+                 alt="Логотип ГЛОБЛ СТРОЙ ИНВЕСТ"
                  class="brand-logo">
 
             <span class="brand-name">
@@ -34,7 +39,17 @@
             </span>
         </a>
 
-        <nav class="navigation" aria-label="Основная навигация">
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="main-navigation" aria-label="Основная навигация">
             <a href="#about">О компании</a>
             <a href="#services">Виды работ</a>
             <a href="#advantages">Преимущества</a>
@@ -42,7 +57,8 @@
         </nav>
 
         <div class="header-city">
-            САНКТ-ПЕТЕРБУРГ • ВОЛГОГРАД
+            <span class="city-dot"></span>
+            Санкт-Петербург <i>•</i> Волгоград
         </div>
 
     </div>
@@ -55,31 +71,50 @@
     <section class="hero" id="home">
 
         <div class="hero-image"></div>
+        <div class="hero-overlay"></div>
 
         <div class="container hero-content">
 
             <div class="hero-label">
+                <span></span>
                 СТРОИТЕЛЬСТВО • ИНЖЕНЕРИЯ • РЕКОНСТРУКЦИЯ
             </div>
 
             <h1>
-                Строим.<br>
-                Создаём.<br>
-                <span>Развиваем.</span>
+                Создаём объекты.<br>
+                <span>Развиваем будущее.</span>
             </h1>
 
-            <p>
+            <p class="hero-description">
                 Строительные, ремонтные и инженерные решения
                 для коммерческих и промышленных объектов
                 в Санкт-Петербурге и Волгограде.
             </p>
 
+            <div class="hero-actions">
+                <a class="button button-primary" href="tel:+79214239543">
+                    Позвонить нам
+                    <span class="button-arrow">↗</span>
+                </a>
+
+                <a class="button button-outline"
+                   href="mailto:globlstroiinvest@yandex.ru">
+                    Написать нам
+                    <span class="button-arrow">↗</span>
+                </a>
+            </div>
+
             <div class="hero-bottom">
                 <span>ГЛОБЛ СТРОЙ ИНВЕСТ</span>
-                <span>САНКТ-ПЕТЕРБУРГ • ВОЛГОГРАД</span>
+                <span>САНКТ-ПЕТЕРБУРГ <i>•</i> ВОЛГОГРАД</span>
             </div>
 
         </div>
+
+        <a href="#about" class="scroll-hint" aria-label="Прокрутить вниз">
+            <span></span>
+        </a>
+
     </section>
 
 
@@ -90,16 +125,20 @@
         <div class="container">
 
             <div class="section-label">
-                01 / О КОМПАНИИ
+                <span>01</span> / О КОМПАНИИ
             </div>
 
             <div class="about-grid">
 
-                <div>
+                <div class="about-heading">
+                    <div class="eyebrow">ГЛОБЛ СТРОЙ ИНВЕСТ</div>
+
                     <h2>
-                        Создаём объекты,<br>
+                        Создаём объекты,
                         <span>которые работают.</span>
                     </h2>
+
+                    <div class="heading-line"></div>
                 </div>
 
                 <div class="about-description">
@@ -131,16 +170,21 @@
                         разрешений и лицензий.
                     </p>
 
-                    <p>
-                        <strong>Генеральный директор:</strong><br>
-                        Нурыев Эльбрус Худайкулыевич.
-                    </p>
+                    <div class="director">
+                        <span>ГЕНЕРАЛЬНЫЙ ДИРЕКТОР</span>
+                        <strong>Нурыев Эльбрус Худайкулыевич</strong>
+                    </div>
 
                 </div>
 
             </div>
 
-            <div class="about-image"></div>
+            <div class="about-image">
+                <div class="image-caption">
+                    <span>01 /</span>
+                    Строительство и инженерные решения
+                </div>
+            </div>
 
         </div>
     </section>
@@ -153,12 +197,15 @@
         <div class="container">
 
             <div class="section-label">
-                02 / НАПРАВЛЕНИЯ ДЕЯТЕЛЬНОСТИ
+                <span>02</span> / НАПРАВЛЕНИЯ ДЕЯТЕЛЬНОСТИ
             </div>
 
             <div class="section-heading">
 
-                <h2>Виды работ</h2>
+                <div>
+                    <div class="eyebrow">НАШИ КОМПЕТЕНЦИИ</div>
+                    <h2>Виды работ<span>.</span></h2>
+                </div>
 
                 <p>
                     Строительные, ремонтные и инженерные направления
@@ -171,79 +218,92 @@
             <div class="services-grid">
 
                 <article class="service-card">
-                    <div class="service-image service-image-1"></div>
+                    <div class="service-image service-image-1">
+                        <span class="service-number">01</span>
+                    </div>
                     <div class="service-content">
-                        <span>01</span>
                         <h3>Строительство зданий</h3>
                         <p>
                             Строительство жилых и нежилых зданий,
                             общестроительные работы.
                         </p>
+                        <span class="service-mark">↗</span>
                     </div>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-image service-image-2"></div>
+                    <div class="service-image service-image-2">
+                        <span class="service-number">02</span>
+                    </div>
                     <div class="service-content">
-                        <span>02</span>
                         <h3>Ремонт и реконструкция</h3>
                         <p>
                             Ремонт, восстановление и обновление
                             строительных объектов.
                         </p>
+                        <span class="service-mark">↗</span>
                     </div>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-image service-image-3"></div>
+                    <div class="service-image service-image-3">
+                        <span class="service-number">03</span>
+                    </div>
                     <div class="service-content">
-                        <span>03</span>
                         <h3>Противопожарные системы</h3>
                         <p>
                             Работы по монтажу, обслуживанию и ремонту
                             систем обеспечения пожарной безопасности
                             в рамках разрешённых видов деятельности.
                         </p>
+                        <span class="service-mark">↗</span>
                     </div>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-image service-image-4"></div>
+                    <div class="service-image service-image-4">
+                        <span class="service-number">04</span>
+                    </div>
                     <div class="service-content">
-                        <span>04</span>
                         <h3>Металлоизделия</h3>
                         <p>
                             Ремонт и техническое обслуживание
                             металлических изделий.
                         </p>
+                        <span class="service-mark">↗</span>
                     </div>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-image service-image-5"></div>
+                    <div class="service-image service-image-5">
+                        <span class="service-number">05</span>
+                    </div>
                     <div class="service-content">
-                        <span>05</span>
                         <h3>Ремонт оборудования</h3>
                         <p>
                             Технические работы по обслуживанию
                             машин и оборудования.
                         </p>
+                        <span class="service-mark">↗</span>
                     </div>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-image service-image-6"></div>
+                    <div class="service-image service-image-6">
+                        <span class="service-number">06</span>
+                    </div>
                     <div class="service-content">
-                        <span>06</span>
                         <h3>Инженерные решения</h3>
                         <p>
                             Инженерно-технические направления
                             в соответствии с профилем компании.
                         </p>
+                        <span class="service-mark">↗</span>
                     </div>
                 </article>
 
             </div>
+
         </div>
     </section>
 
@@ -254,19 +314,31 @@
 
         <div class="container">
 
-            <div class="section-label">
-                03 / НАШ ПОДХОД
+            <div class="section-label section-label-light">
+                <span>03</span> / НАШ ПОДХОД
             </div>
 
-            <h2>
-                Ответственность<br>
-                на каждом этапе.
-            </h2>
+            <div class="advantages-heading">
+                <div>
+                    <div class="eyebrow">ПРИНЦИПЫ РАБОТЫ</div>
+                    <h2>
+                        Ответственность<br>
+                        <span>на каждом этапе.</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Внимание к техническим требованиям,
+                    организации процессов и безопасности
+                    при выполнении работ.
+                </p>
+            </div>
 
             <div class="advantages-grid">
 
                 <div class="advantage">
-                    <span>01</span>
+                    <span class="advantage-number">01</span>
+                    <div class="advantage-icon">⌘</div>
                     <h3>Комплексный подход</h3>
                     <p>
                         Строительные, ремонтные и технические
@@ -275,7 +347,8 @@
                 </div>
 
                 <div class="advantage">
-                    <span>02</span>
+                    <span class="advantage-number">02</span>
+                    <div class="advantage-icon">◈</div>
                     <h3>Профессиональный подход</h3>
                     <p>
                         Внимание к техническим требованиям,
@@ -284,7 +357,8 @@
                 </div>
 
                 <div class="advantage">
-                    <span>03</span>
+                    <span class="advantage-number">03</span>
+                    <div class="advantage-icon">✓</div>
                     <h3>Безопасность</h3>
                     <p>
                         Соблюдение требований безопасности
@@ -293,6 +367,12 @@
                 </div>
 
             </div>
+
+            <div class="advantages-bottom">
+                <span>ГЛОБЛ СТРОЙ ИНВЕСТ</span>
+                <span>САНКТ-ПЕТЕРБУРГ <i>•</i> ВОЛГОГРАД</span>
+            </div>
+
         </div>
     </section>
 
@@ -304,47 +384,65 @@
         <div class="container">
 
             <div class="section-label">
-                04 / КОНТАКТЫ
+                <span>04</span> / КОНТАКТЫ
             </div>
 
-            <h2>
-                Свяжитесь<br>
-                с нами.
-            </h2>
+            <div class="contacts-heading">
+                <div>
+                    <div class="eyebrow">БУДЕМ НА СВЯЗИ</div>
+                    <h2>
+                        Обсудим<br>
+                        <span>вашу задачу?</span>
+                    </h2>
+                </div>
 
-            <p class="contacts-intro">
-                Работаем в Санкт-Петербурге и Волгограде.
-            </p>
+                <p>
+                    Работаем в Санкт-Петербурге и Волгограде.
+                    Свяжитесь с нами удобным способом.
+                </p>
+            </div>
 
             <div class="contacts-grid">
 
                 <div class="contact-item">
+                    <div class="contact-icon">☎</div>
                     <span>ТЕЛЕФОН</span>
-                    <p>
-                        <a href="tel:+79214239543">
-                            8-921-423-95-43
-                        </a>
-                    </p>
+                    <a href="tel:+79214239543" class="contact-value">
+                        8-921-423-95-43
+                    </a>
+                    <a href="tel:+79214239543" class="contact-action">
+                        Позвонить <span>↗</span>
+                    </a>
                 </div>
 
                 <div class="contact-item">
+                    <div class="contact-icon">@</div>
                     <span>ЭЛЕКТРОННАЯ ПОЧТА</span>
-                    <p>
-                        <a href="mailto:globlstroiinvest@yandex.ru">
-                            globlstroiinvest@yandex.ru
-                        </a>
-                    </p>
+                    <a href="mailto:globlstroiinvest@yandex.ru"
+                       class="contact-value">
+                        globlstroiinvest@yandex.ru
+                    </a>
+                    <a href="mailto:globlstroiinvest@yandex.ru"
+                       class="contact-action">
+                        Написать письмо <span>↗</span>
+                    </a>
                 </div>
 
                 <div class="contact-item">
+                    <div class="contact-icon">⌖</div>
                     <span>ЮРИДИЧЕСКИЙ АДРЕС</span>
-                    <p>
+                    <p class="contact-value">
                         192029, Санкт-Петербург,<br>
                         2-й Луч, д. 3, литера А,<br>
                         помещ. 1-Н
                     </p>
                 </div>
 
+            </div>
+
+            <div class="contact-regions">
+                <span>ГЕОГРАФИЯ РАБОТЫ</span>
+                <strong>Санкт-Петербург <i>•</i> Волгоград</strong>
             </div>
 
         </div>
@@ -357,26 +455,42 @@
 
 <footer class="footer">
 
-    <div class="container footer-inner">
+    <div class="container">
 
-        <a href="#home" class="footer-brand">
-            <img src="static/images/logo.jpg"
-                 alt="Эмблема ГЛОБЛ СТРОЙ ИНВЕСТ"
-                 class="footer-logo">
-            <span class="footer-brand-name">
-                <strong>ГЛОБЛ СТРОЙ</strong>
-                <small>ИНВЕСТ</small>
-            </span>
-        </a>
+        <div class="footer-main">
 
-        <p>
-            © <span id="current-year">2026</span>
-            ООО «ГЛОБЛСТРОЙИНВЕСТ»
-        </p>
+            <a href="#home" class="footer-brand">
+                <img src="static/images/logo.jpg"
+                     alt="Логотип ГЛОБЛ СТРОЙ ИНВЕСТ"
+                     class="footer-logo">
 
-        <span>
-            САНКТ-ПЕТЕРБУРГ • ВОЛГОГРАД
-        </span>
+                <span class="footer-brand-name">
+                    <strong>ГЛОБЛ СТРОЙ</strong>
+                    <small>ИНВЕСТ</small>
+                </span>
+            </a>
+
+            <p class="footer-description">
+                Строительные и инженерные решения<br>
+                для коммерческих и промышленных объектов.
+            </p>
+
+            <a href="tel:+79214239543" class="footer-phone">
+                8-921-423-95-43 <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="current-year">2026</span>
+                ООО «ГЛОБЛСТРОЙИНВЕСТ»
+            </p>
+
+            <span>САНКТ-ПЕТЕРБУРГ <i>•</i> ВОЛГОГРАД</span>
+
+            <a href="#home">Наверх ↑</a>
+        </div>
 
     </div>
 
